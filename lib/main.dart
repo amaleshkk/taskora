@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:taskora/screens/tasks_list_screen.dart';
+import 'package:taskora/screens/tasks_screen.dart';
 
 void main() {
   runApp(const Taskora());
@@ -19,7 +19,7 @@ class Taskora extends StatelessWidget {
           fontFamily: 'Delius'
         )
       ),
-      home: TasksListScreen(),
+      home: TasksScreen(),
     );
   }
 }
