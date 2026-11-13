@@ -22,68 +22,72 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Container(
-        color: Colors.amber,
-        child: Container(
+        decoration: BoxDecoration(
           color: Colors.black,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Add Task',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 40.0, color: Color(0xFF464B71)),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 40.0),
-                child: TextField(
-                  controller: taskNameController,
-                  onChanged: (value) {
-                    taskNameController.text = value;
-                  },
-                  decoration: InputDecoration(
-                    hintText: 'Enter task name..',
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12.0),
-                      borderSide: BorderSide(color: Color(0xFF464B71)),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12.0),
-                      borderSide: BorderSide(color: Color(0xFF464B71)),
-                    ),
-                  ),
-                  keyboardType: TextInputType.text,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(
-                  left: 40,
-                  right: 40,
-                  top: 10.0,
-                  bottom: 15.0,
-                ),
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadiusGeometry.circular(12.0),
-                    ),
-                    minimumSize: const Size(200.0, 50.0),
-                  ),
-                  onPressed: () {
-                    final taskName = taskNameController.text.trim();
-                    if (taskName.isEmpty) return;
-
-                    widget.onAddTask(taskName);
-
-                    taskNameController.clear();
-
-                    Navigator.of(context).pop();
-                  },
-                  child: const Text('Add', style: TextStyle(fontSize: 20.0)),
-                ),
-              ),
-            ],
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(30.0),
+            topRight: Radius.circular(30.0),
           ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Add Task',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 35.0,
+                fontWeight: .bold,
+                color: Color(0xFF464B71),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: TextField(
+                controller: taskNameController,
+                onChanged: (value) {
+                  taskNameController.text = value;
+                },
+                decoration: InputDecoration(
+                  hintText: 'Enter task name..',
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12.0),
+                    borderSide: BorderSide(color: Color(0xFF464B71)),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12.0),
+                    borderSide: BorderSide(color: Color(0xFF464B71)),
+                  ),
+                ),
+                keyboardType: TextInputType.text,
+              ),
+            ),
+            const SizedBox(height: 8.0),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(12.0),
+                  ),
+                  minimumSize: const Size(200.0, 50.0),
+                ),
+                onPressed: () {
+                  final taskName = taskNameController.text.trim();
+                  if (taskName.isEmpty) return;
+
+                  widget.onAddTask(taskName);
+
+                  taskNameController.clear();
+
+                  Navigator.of(context).pop();
+                },
+                child: const Text('Add', style: TextStyle(fontSize: 20.0)),
+              ),
+            ),
+            const SizedBox(height: 8.0),
+          ],
         ),
       ),
     );
