@@ -11,13 +11,8 @@ class Taskora extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      // theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: Colors.black),
-      theme: ThemeData(fontFamily: 'Delius'),
-      darkTheme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: Colors.black,
-        textTheme: ThemeData.dark().textTheme.apply(
-          fontFamily: 'Delius'
-        )
+      theme: ThemeData.dark().copyWith(
+        textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Delius'),
       ),
       home: TasksScreen(),
     );
