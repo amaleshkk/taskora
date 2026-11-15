@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 class AddTaskScreen extends StatefulWidget {
-  const AddTaskScreen({super.key, required this.onAddTask});
+  const AddTaskScreen({super.key, required this.onAddCategory});
 
-  final Function(String) onAddTask;
+  final Function(String) onAddCategory;
 
   @override
   State<AddTaskScreen> createState() => _AddTaskScreenState();
@@ -74,10 +74,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                   minimumSize: const Size(200.0, 50.0),
                 ),
                 onPressed: () {
-                  final taskName = taskNameController.text.trim();
-                  if (taskName.isEmpty) return;
+                  final categoryName = taskNameController.text.trim();
+                  if (categoryName.isEmpty) return;
 
-                  widget.onAddTask(taskName);
+                  widget.onAddCategory(categoryName);
 
                   taskNameController.clear();
 
