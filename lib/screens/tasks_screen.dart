@@ -1,5 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:taskora/screens/add_task_screen.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:taskora/model/task_category.dart';
+import 'package:taskora/model/task_item.dart';
+import 'package:taskora/screens/add_task_name_screen.dart';
+import 'package:taskora/screens/task_detail_screen.dart';
 
 class TasksScreen extends StatefulWidget {
   const TasksScreen({super.key});
@@ -9,11 +12,11 @@ class TasksScreen extends StatefulWidget {
 }
 
 class _TasksScreenState extends State<TasksScreen> {
-  final List<String> tasksList = [];
+  List<TaskCategory> categories = [];
 
-  void addTask(String taskName) {
+  void addCategory(String taskTitle) {
     setState(() {
-      tasksList.add(taskName);
+      categories.add(TaskCategory(title: taskTitle));
     });
   }
 
@@ -26,7 +29,8 @@ class _TasksScreenState extends State<TasksScreen> {
           centerTitle: true,
           title: Text('My tasks', style: TextStyle(fontFamily: 'Delius')),
         ),
-        body: Flexible(
+        body: Padding(
+          padding: const EdgeInsets.all(8.0),
           child: ListView.separated(
             itemBuilder: (context, index) {
               return Padding(
@@ -38,12 +42,18 @@ class _TasksScreenState extends State<TasksScreen> {
                   ),
                   child: ListTile(
                     title: Text(
-                      tasksList[index],
+                      categories[index].title,
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                     trailing: Icon(Icons.arrow_forward_ios, size: 16),
                     onTap: () {
                       // todo: move to task list screen with the task name
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              TaskDetailScreen(taskCategory: categories[index]),
+                        ),
+                      );
                     },
                   ),
                 ),
@@ -52,12 +62,12 @@ class _TasksScreenState extends State<TasksScreen> {
             separatorBuilder: (context, index) {
               return const SizedBox(height: 10.0);
             },
-            itemCount: tasksList.length,
+            itemCount: categories.length,
           ),
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
         floatingActionButton: FloatingActionButton(
-          backgroundColor: Color(0xFF111111),
+          backgroundColor: Color(0xFF464B71),
           shape: CircleBorder(),
           onPressed: () {
             // todo: implement new task name adding screen
@@ -68,7 +78,7 @@ class _TasksScreenState extends State<TasksScreen> {
                   padding: EdgeInsets.only(
                     bottom: MediaQuery.of(context).viewInsets.bottom,
                   ),
-                  child: AddTaskScreen(onAddTask: addTask),
+                  child: AddTaskScreen(onAddCategory: addCategory,),
                 ),
               ),
             );

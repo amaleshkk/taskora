@@ -8,6 +8,6 @@ class TaskCategory {
   TaskCategory({
     this.id,
     required  this.title,
-    this.tasks = const [],
-  });
+    List<TaskItem>? tasks,
+  }): tasks = tasks ?? [];
 }
