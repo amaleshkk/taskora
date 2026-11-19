@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:taskora/model/task_category.dart';
-import 'package:taskora/model/task_item.dart';
 import 'package:taskora/screens/add_task_name_screen.dart';
 import 'package:taskora/screens/task_detail_screen.dart';
 
