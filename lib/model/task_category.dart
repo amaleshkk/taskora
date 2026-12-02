@@ -5,9 +5,17 @@ class TaskCategory {
   final String title;
   final List<TaskItem> tasks;
 
-  TaskCategory({
-    this.id,
-    required  this.title,
+  TaskCategory({this.id, required this.title, List<TaskItem>? tasks})
+    : tasks = tasks ?? [];
+
+  Map<String, dynamic> toMap() {
+    return {'id': id, 'title': title};
+  }
+
+  factory TaskCategory.fromMap(
+    Map<String, dynamic> map, {
     List<TaskItem>? tasks,
-  }): tasks = tasks ?? [];
+  }) {
+    return TaskCategory(id: map['id'], title: map['title'], tasks: tasks);
+  }
 }
