@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:taskora/database/db_helper.dart';
 import 'package:taskora/model/task_category.dart';
 import 'package:taskora/screens/add_task_name_screen.dart';
 import 'package:taskora/screens/task_detail_screen.dart';
@@ -12,6 +13,19 @@ class TasksScreen extends StatefulWidget {
 
 class _TasksScreenState extends State<TasksScreen> {
   List<TaskCategory> categories = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    final data = await DbHelper.instance.getAllCategories();
+    setState(() {
+      categories = data;
+    });
+  }
 
   void addCategory(String taskTitle) {
     setState(() {
@@ -29,15 +43,16 @@ class _TasksScreenState extends State<TasksScreen> {
           title: Text('My tasks', style: TextStyle(fontFamily: 'Delius')),
         ),
         body: Padding(
-          padding: const EdgeInsets.all(8.0),
+          // padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsetsGeometry.fromLTRB(0.0, 5.0, 0.0, 0.0),
           child: ListView.separated(
             itemBuilder: (context, index) {
               return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                padding: const EdgeInsets.symmetric(horizontal: 4.0),
                 child: Container(
                   decoration: BoxDecoration(
                     color: Color(0xFF004D61),
-                    borderRadius: BorderRadius.circular(30.0),
+                    borderRadius: BorderRadius.circular(14.0),
                   ),
                   child: ListTile(
                     title: Text(
@@ -59,7 +74,7 @@ class _TasksScreenState extends State<TasksScreen> {
               );
             },
             separatorBuilder: (context, index) {
-              return const SizedBox(height: 10.0);
+              return const SizedBox(height: 6.0);
             },
             itemCount: categories.length,
           ),
@@ -72,12 +87,13 @@ class _TasksScreenState extends State<TasksScreen> {
             // todo: implement new task name adding screen
             showModalBottomSheet(
               context: context,
+              isScrollControlled: true,
               builder: (context) => SingleChildScrollView(
                 child: Container(
                   padding: EdgeInsets.only(
                     bottom: MediaQuery.of(context).viewInsets.bottom,
                   ),
-                  child: AddTaskScreen(onAddCategory: addCategory,),
+                  child: AddTaskScreen(onAddCategory: addCategory),
                 ),
               ),
             );
