@@ -12,6 +12,9 @@ class Taskora extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData.dark().copyWith(
+        splashFactory: NoSplash.splashFactory,
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
         textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Delius'),
       ),
       home: TasksScreen(),

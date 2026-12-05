@@ -4,10 +4,7 @@ import 'package:taskora/model/task_item.dart';
 import 'package:taskora/screens/add_task_detail_screen.dart';
 
 class TaskDetailScreen extends StatefulWidget {
-  const TaskDetailScreen({
-    super.key,
-    required this.taskCategory,
-  });
+  const TaskDetailScreen({super.key, required this.taskCategory});
 
   final TaskCategory taskCategory;
 
@@ -16,11 +13,18 @@ class TaskDetailScreen extends StatefulWidget {
 }
 
 class _TaskDetailScreenState extends State<TaskDetailScreen> {
-
-  void _addTask(String title)
-  {
+  void _addTask(String title) {
     setState(() {
       widget.taskCategory.tasks.add(TaskItem(title: title));
+    });
+  }
+
+  void _toggleState(int index) {
+    setState(() {
+      final task = widget.taskCategory.tasks[index];
+      widget.taskCategory.tasks[index] = task.copyWith(
+        isCompleted: !task.isCompleted,
+      );
     });
   }
 
@@ -37,8 +41,29 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
               child: Container(
                 decoration: BoxDecoration(),
                 child: ListTile(
-                  title: Text(widget.taskCategory.tasks[index].title, style: TextStyle(fontSize: 20.0),),
-                  trailing: Icon(Icons.check),
+                  enableFeedback: false,
+                  title: Text(
+                    widget.taskCategory.tasks[index].title,
+                    style: TextStyle(
+                      fontSize: 20.0,
+                      decoration: widget.taskCategory.tasks[index].isCompleted
+                          ? TextDecoration.lineThrough
+                          : TextDecoration.none,
+                      decorationThickness: 3.0
+                    ),
+                  ),
+                  trailing: widget.taskCategory.tasks[index].isCompleted
+                      ? Icon(
+                          Icons.check_circle,
+                          size: 25.0,
+                          color: Colors.green,
+                        )
+                      : Icon(
+                          Icons.circle_outlined,
+                          size: 25.0,
+                          color: Colors.red,
+                        ),
+                  onTap: () => _toggleState(index),
                 ),
               ),
             );

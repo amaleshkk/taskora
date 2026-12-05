@@ -2,7 +2,7 @@ class TaskItem {
   final int? id;
   final int? categoryId;
   final String title;
-  final bool isCompleted;
+  late bool isCompleted;
 
   TaskItem({
     this.id,
@@ -10,6 +10,14 @@ class TaskItem {
     required this.title,
     this.isCompleted = false,
   });
+
+  TaskItem copyWith({int? id, String? title, bool? isCompleted}) {
+    return TaskItem(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      isCompleted: isCompleted ?? this.isCompleted,
+    );
+  }
 
   Map<String, dynamic> toMap() {
     return {
