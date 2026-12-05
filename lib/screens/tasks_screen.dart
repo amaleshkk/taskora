@@ -40,7 +40,7 @@ class _TasksScreenState extends State<TasksScreen> {
         appBar: AppBar(
           backgroundColor: Color(0xFF000000),
           centerTitle: true,
-          title: Text('My tasks', style: TextStyle(fontFamily: 'Delius')),
+          title: Text('My tasks', style: TextStyle(fontFamily: 'Delius', fontSize: 30.0)),
         ),
         body: Padding(
           // padding: const EdgeInsets.all(8.0),
@@ -57,7 +57,7 @@ class _TasksScreenState extends State<TasksScreen> {
                   child: ListTile(
                     title: Text(
                       categories[index].title,
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.0),
                     ),
                     trailing: Icon(Icons.arrow_forward_ios, size: 16),
                     onTap: () {

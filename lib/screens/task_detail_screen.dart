@@ -37,7 +37,7 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
               child: Container(
                 decoration: BoxDecoration(),
                 child: ListTile(
-                  title: Text(widget.taskCategory.tasks[index].title),
+                  title: Text(widget.taskCategory.tasks[index].title, style: TextStyle(fontSize: 20.0),),
                   trailing: Icon(Icons.check),
                 ),
               ),
